@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "seo-nextjs-starter",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://seo-nextjs.alin.run",
+    "NEXT_PUBLIC_PLAUSIBLE_SCRIPT": "https://stats.alin.run/js/script.js"
+  },
+  "routes": [
+    {
+      "pattern": "seo-nextjs.alin.run",
+      "custom_domain": true
+    }
+  ]
+}

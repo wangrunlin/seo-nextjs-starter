@@ -1,6 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
 import Link from "next/link";
+import { docsContent } from "@/content/docs-content";
 import MarkdownContent from "./MarkdownContent";
 import AuthorProjects from "./AuthorProjects";
 const sections = [
@@ -15,10 +14,7 @@ const sections = [
 ];
 export default function DocsPage({ language }: { language: "en" | "zh" }) {
   const zh = language === "zh";
-  const content = fs.readFileSync(
-    path.join(process.cwd(), `src/content/docs.${language}.md`),
-    "utf8",
-  );
+  const content = docsContent[language];
   return (
     <main id="main">
       <section className="shell page-hero">
